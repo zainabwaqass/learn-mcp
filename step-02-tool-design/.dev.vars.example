@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local secrets (.dev.vars is git-ignored; never commit it).
+# Step 02 has no auth and needs no secrets yet. Later steps add lines like:
+# NEON_URL=postgres://user:password@host/db
