@@ -1,5 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
+import { registerPrompts } from "./prompts.ts";
 import { registerResources } from "./resources.ts";
 import { registerTools } from "./tools.ts";
 
@@ -14,6 +15,7 @@ const mcpHandler = createMcpHandler(
 		// handler, in this copy of the Worker. It is a hint to refresh, not data.
 		registerTools(server, () => mcpHandler.notify.resourcesChanged());
 		registerResources(server);
+		registerPrompts(server);
 		return server;
 	},
 	{ route: "/mcp" },
